@@ -13,7 +13,7 @@ php vendor/bin/phpunit -c vendor/omnibase/newsletter/phpunit.xml.dist     # from
 In omnisense/omnibase's harness, this checkout mounted over the package:
 
 ```bash
-docker run --rm --network none -v "$PWD":/srv/demo/vendor/omnibase/newsletter:ro omnisense/omnibase-harness test newsletter
+docker run --rm --network none -v "$PWD":/srv/demo/vendor/omnipack/newsletter:ro omnisense/omnibase-harness test newsletter
 ```
 
 ```

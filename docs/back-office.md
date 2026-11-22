@@ -5,7 +5,7 @@ order: 38
 
 # The back office
 
-Loaded when omnibase/admin is installed; omnibase/admin's default permissions.
+Loaded when omnipack/admin is installed; omnipack/admin's default permissions.
 
 ## Letters
 

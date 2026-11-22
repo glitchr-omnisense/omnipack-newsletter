@@ -66,7 +66,7 @@ gets `limiter.newsletter_subscribe` (`null` when it does not exist: no limit).
 
 `config/services.php` autowires and autoconfigures every class of `src/` but
 `DependencyInjection/`, `Entity/`, `Enum/`, `Message/`, `Controller/Admin/`, `Admin/` and the
-bundle class; `Controller/Client/` is tagged `controller.service_arguments`; with omnibase/admin,
+bundle class; `Controller/Client/` is tagged `controller.service_arguments`; with omnipack/admin,
 `Controller/Admin/` and `Admin/`. `SendCampaignHandler` is `#[AsMessageHandler]`,
 `DraftDigestCommand` `#[AsCommand]`, `DigestSourceInterface` tags `newsletter.digest_source`
 (collected by `DigestDrafter` with `#[AutowireIterator]`).

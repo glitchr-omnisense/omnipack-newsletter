@@ -1,9 +1,14 @@
 {
-    "name": "omnibase/newsletter",
+    "name": "omnipack/newsletter",
     "description": "A newsletter for omnibase: subscribers with double opt-in, campaigns written in the back office and sent through Messenger, a monthly digest drafted from the site’s sources.",
     "type": "symfony-bundle",
     "license": "MIT",
-    "authors": [{"name": "Marco Meyer", "email": "marco.meyer@glitchr.io"}],
+    "authors": [
+        {
+            "name": "Marco Meyer",
+            "email": "marco.meyer@glitchr.io"
+        }
+    ],
     "require": {
         "php": "^8.2",
         "doctrine/orm": "^2.15|^3.0",
@@ -11,7 +16,7 @@
         "omnibridge/doctrine": "^3.0|^4.0",
         "omnibridge/symfony": "^3.0",
         "omnisense/omnibase": "^7.0",
-        "omnibase/admin": "^2.0",
+        "omnipack/admin": "^2.0",
         "symfony/config": "^6.0|^7.0|^8.0",
         "symfony/dependency-injection": "^6.0|^7.0|^8.0",
         "symfony/form": "^6.0|^7.0|^8.0",
@@ -26,11 +31,18 @@
     "require-dev": {
         "phpunit/phpunit": "^10.5|^11.0|^12.0"
     },
+    "replace": {
+        "omnibase/newsletter": "self.version"
+    },
     "autoload": {
-        "psr-4": {"Base\\Newsletter\\": "./src"}
+        "psr-4": {
+            "Base\\Newsletter\\": "./src"
+        }
     },
     "autoload-dev": {
-        "psr-4": {"Base\\Newsletter\\Tests\\": "./tests"}
+        "psr-4": {
+            "Base\\Newsletter\\Tests\\": "./tests"
+        }
     },
     "extra": {
         "branch-alias": {

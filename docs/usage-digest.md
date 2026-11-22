@@ -37,7 +37,7 @@ final class ConcertDigest implements DigestSourceInterface
 }
 ```
 
-omnibase/agenda ships one (`Base\Agenda\Digest\AgendaDigestSource`).
+omnipack/agenda ships one (`Base\Agenda\Digest\AgendaDigestSource`).
 
 ## The command
 

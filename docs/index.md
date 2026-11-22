@@ -1,4 +1,4 @@
-# omnibase/newsletter
+# omnipack/newsletter
 
 A newsletter for the sites built on [omnisense/omnibase](https://github.com/glitchr-omnisense/omnibase),
 with no account behind it: the visitor leaves an address, confirms it from the mail it
