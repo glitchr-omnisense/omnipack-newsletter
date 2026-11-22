@@ -12,6 +12,9 @@ What `composer.json` requires: PHP 8.2 or later, `doctrine/orm` 2.15 or 3,
 `symfony/config`, `dependency-injection`, `form`, `http-kernel`, `security-bundle`,
 `messenger`, `rate-limiter`, `mailer`, `twig-bridge` and `console` 6, 7 or 8.
 
+Optional: the persistence bridge, `omnibridge/doctrine` (Doctrine ORM) or `omnibridge/eloquent` - the site picks
+one; the bundle names neither.
+
 The confirmation mail goes through the core's notifier; the letters through Symfony's
 `MailerInterface`, from the notifier's technical recipient (the site's address,
 `base.settings.mail`): a site without one cannot send a letter (`LogicException`).
