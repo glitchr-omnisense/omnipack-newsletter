@@ -11,25 +11,29 @@
     ],
     "require": {
         "php": "^8.2",
-        "doctrine/orm": "^2.15|^3.0",
-        "doctrine/doctrine-bundle": "^2.11|^3.0",
-        "omnibridge/symfony": "^3.0",
-        "omnisense/omnibase": "^7.0",
+        "omnibridge/symfony": "^3.2",
         "omnipack/admin": "^2.0",
+        "omnisense/omnibase": "^7.2",
         "symfony/config": "^6.0|^7.0|^8.0",
+        "symfony/console": "^6.0|^7.0|^8.0",
         "symfony/dependency-injection": "^6.0|^7.0|^8.0",
         "symfony/form": "^6.0|^7.0|^8.0",
         "symfony/http-kernel": "^6.0|^7.0|^8.0",
-        "symfony/security-bundle": "^6.0|^7.0|^8.0",
+        "symfony/mailer": "^6.0|^7.0|^8.0",
         "symfony/messenger": "^6.0|^7.0|^8.0",
         "symfony/rate-limiter": "^6.0|^7.0|^8.0",
-        "symfony/mailer": "^6.0|^7.0|^8.0",
-        "symfony/twig-bridge": "^6.0|^7.0|^8.0",
-        "symfony/console": "^6.0|^7.0|^8.0"
+        "symfony/security-bundle": "^6.0|^7.0|^8.0",
+        "symfony/twig-bridge": "^6.0|^7.0|^8.0"
     },
     "require-dev": {
+        "doctrine/doctrine-bundle": "^2.11|^3.0",
+        "doctrine/orm": "^2.15|^3.0",
         "omnibridge/doctrine": "^3.0|^4.0",
-        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+        "omnibridge/eloquent": "^2.2",
+        "phpunit/phpunit": "^10.5|^11.0|^12.0",
+        "symfony/framework-bundle": "^6.4|^7.0|^8.0",
+        "symfony/http-client": "^6.4|^7.0|^8.0",
+        "symfony/twig-bundle": "^6.4|^7.0|^8.0"
     },
     "replace": {
         "omnibase/newsletter": "self.version"
@@ -56,6 +60,7 @@
         }
     },
     "suggest": {
-        "omnibridge/doctrine": "^3.0|^4.0: the persistence on Doctrine ORM (or omnibridge/eloquent): the bundle names neither"
+        "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
+        "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it"
     }
 }

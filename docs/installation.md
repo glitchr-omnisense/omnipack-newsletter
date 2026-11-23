@@ -7,8 +7,8 @@ order: 10
 
 ## Requirements
 
-What `composer.json` requires: PHP 8.2 or later, `doctrine/orm` 2.15 or 3,
-`omnisense/omnibase` 7.0 or later, `omnibridge/symfony` 3.0 or later, `doctrine/doctrine-bundle`, `omnipack/admin`, and
+What `composer.json` requires: PHP 8.2 or later,
+`omnisense/omnibase` 7.2 or later, `omnibridge/symfony` 3.2 or later, `omnipack/admin`, and
 `symfony/config`, `dependency-injection`, `form`, `http-kernel`, `security-bundle`,
 `messenger`, `rate-limiter`, `mailer`, `twig-bridge` and `console` 6, 7 or 8.
 
@@ -93,6 +93,11 @@ bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate
 bin/console assets:install
 ```
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 Tables `newsletter_subscriber` and `newsletter_campaign`; the stylesheet
 `bundles/newsletter/css/newsletter.css`.

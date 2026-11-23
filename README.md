@@ -26,8 +26,8 @@ composer require omnipack/newsletter
 
 The persistence bridge (omnibridge/doctrine or omnibridge/eloquent) is suggested, not required: the site picks one.
 
-Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.0 or later
-on Symfony (omnibridge/symfony) and Doctrine ORM (DoctrineBundle), omnipack/admin for the back office. No `minimum-stability` setting is needed.
+Stable releases follow semantic versioning: this installs the latest 3.x, with omnisense/omnibase 7.2 or later
+on Symfony (omnibridge/symfony), with omnibridge/doctrine (Doctrine ORM) or omnibridge/eloquent as the site chooses, omnipack/admin for the back office. No `minimum-stability` setting is needed.
 
 ```php
 // config/bundles.php
@@ -64,6 +64,11 @@ framework:
 
 Then `bin/console doctrine:migrations:diff && bin/console doctrine:migrations:migrate`
 and `bin/console assets:install` (the stylesheet lives in `public/css/newsletter.css`).
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 A worker sending letters builds absolute links without a request: set
 `framework.router.default_uri` (e.g. `'%env(DEFAULT_URI)%'`), or the links
