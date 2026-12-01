@@ -2,7 +2,6 @@
 
 namespace Base\Newsletter\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
 use Base\Admin\Controller\AbstractCrudController;
@@ -15,9 +14,6 @@ use Base\Field\IdField;
 use Base\Field\TextField;
 use Base\Newsletter\Entity\Subscriber;
 use Base\Newsletter\Repository\SubscriberRepository;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\StreamedResponse;
-use Symfony\Contracts\Service\Attribute\Required;
 
 /**
  * The list: who signed up, from where, who confirmed, who left. Read more
@@ -26,14 +22,6 @@ use Symfony\Contracts\Service\Attribute\Required;
  */
 class SubscriberCrudController extends AbstractCrudController
 {
-    private SubscriberRepository $subscribers;
-
-    #[Required]
-    public function setNewsletterServices(SubscriberRepository $subscribers): void
-    {
-        $this->subscribers = $subscribers;
-    }
-
     public static function getEntityFqcn(): string
     {
         return Subscriber::class;
@@ -79,24 +67,5 @@ class SubscriberCrudController extends AbstractCrudController
             ->linkToCrudAction('export'));
 
         return $actions;
-    }
-
-    /** The confirmed addresses still on the list, as a CSV: e-mail, language, since, source. */
-    #[AdminAction('/export', methods: ['GET'])]
-    public function export(): Response
-    {
-        $subscribers = $this->subscribers->findConfirmed();
-        $response = new StreamedResponse(function () use ($subscribers) {
-            $out = fopen('php://output', 'w');
-            fputcsv($out, ['email', 'locale', 'confirmed_at', 'source'], ',', '"', '');
-            foreach ($subscribers as $subscriber) {
-                fputcsv($out, [$subscriber->getEmail(), $subscriber->getLocale(), $subscriber->getConfirmedAt()?->format('Y-m-d H:i:s'), $subscriber->getSource()], ',', '"', '');
-            }
-            fclose($out);
-        });
-        $response->headers->set('Content-Type', 'text/csv; charset=UTF-8');
-        $response->headers->set('Content-Disposition', sprintf('attachment; filename="newsletter-%s.csv"', date('Y-m-d')));
-
-        return $response;
     }
 }

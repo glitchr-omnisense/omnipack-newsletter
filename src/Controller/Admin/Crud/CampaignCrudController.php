@@ -2,7 +2,6 @@
 
 namespace Base\Newsletter\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
 use Base\Admin\Controller\AbstractCrudController;
@@ -14,39 +13,26 @@ use Base\Field\SelectField;
 use Base\Field\TextareaField;
 use Base\Field\TextField;
 use Base\Newsletter\Entity\Campaign;
-use Base\Newsletter\Entity\Subscriber;
-use Base\Newsletter\Message\SendCampaignMessage;
-use Base\Newsletter\Repository\SubscriberRepository;
-use Base\Newsletter\Service\NewsletterMailer;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Contracts\Service\Attribute\Required;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Writing a letter: a subject, a text, maybe a button, who it goes to (one
  * language, or everyone). Two buttons on a draft: "send me a test" - to the
  * signed-in administrator's own address - and "send", which asks first and
  * hands the letter to Messenger; the list sees SENDING, then SENT and how
- * many it went to.
+ * many it went to. The two are pages of their own beside it
+ * (Controller\Admin\Campaign\Test, Send).
  */
 class CampaignCrudController extends AbstractCrudController
 {
-    private NewsletterMailer $mailer;
-    private MessageBusInterface $bus;
-    private SubscriberRepository $subscribers;
-    private TranslatorInterface $translator;
     /** @var list<string> */
     private array $locales = ['en', 'fr', 'de'];
 
+    /** The site's languages, the letter's language is one of (none: the three it ships). */
     #[Required]
-    public function setNewsletterServices(NewsletterMailer $mailer, MessageBusInterface $bus, SubscriberRepository $subscribers, TranslatorInterface $translator, #[Autowire('%kernel.enabled_locales%')] array $locales = []): void
+    public function setNewsletterServices(#[Autowire('%kernel.enabled_locales%')] array $locales = []): void
     {
-        $this->mailer = $mailer;
-        $this->bus = $bus;
-        $this->subscribers = $subscribers;
-        $this->translator = $translator;
         $this->locales = $locales ?: $this->locales;
     }
 
@@ -91,48 +77,5 @@ class CampaignCrudController extends AbstractCrudController
         }
 
         return $actions;
-    }
-
-    /** The letter as the subscribers will get it, to the signed-in administrator. */
-    #[AdminAction('/{entityId}/test')]
-    public function test(string $entityId): Response
-    {
-        /** @var Campaign $campaign */
-        $campaign = $this->findEntity($entityId);
-        $user = $this->getUser();
-        $email = $user && method_exists($user, 'getEmail') ? $user->getEmail() : null;
-        if (!$email) {
-            $this->addFlash('danger', '@newsletter.admin.campaign.flash.no_email');
-
-            return $this->redirectToIndex();
-        }
-        // An address that is no subscriber: its unsubscribe link leads nowhere, harmlessly.
-        $this->mailer->campaign(new Subscriber($email, $campaign->getLocale() ?? $this->locales[0] ?? 'en', 'test'), $campaign, true);
-        $this->addFlash('success', $this->trans('admin.campaign.flash.tested', ['email' => $email]));
-
-        return $this->redirectToIndex();
-    }
-
-    #[AdminAction('/{entityId}/send')]
-    public function send(string $entityId): Response
-    {
-        /** @var Campaign $campaign */
-        $campaign = $this->findEntity($entityId);
-        if (!$campaign->isDraft()) {
-            $this->addFlash('danger', '@newsletter.admin.campaign.flash.not_draft');
-
-            return $this->redirectToIndex();
-        }
-        $campaign->markSending();
-        $this->unitOfWork->flush();
-        $this->bus->dispatch(new SendCampaignMessage($campaign->getId()));
-        $this->addFlash('success', $this->trans('admin.campaign.flash.sending', ['count' => $this->subscribers->countConfirmed($campaign->getLocale())]));
-
-        return $this->redirectToIndex();
-    }
-
-    private function trans(string $key, array $parameters): string
-    {
-        return $this->translator->trans($key, $parameters, 'newsletter');
     }
 }
